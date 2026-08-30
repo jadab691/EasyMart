@@ -1,9 +1,13 @@
 import { Link } from "react-router-dom";
 import { ShoppingCart, Heart, User, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useState, useContext } from "react";
+
+import { CartContext } from "../Context/CartContext";
 
 export default function Navbar() {
   const [mobileMenu, setMobileMenu] = useState(false);
+
+  const { cartCount } = useContext(CartContext);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white">
@@ -23,7 +27,7 @@ export default function Navbar() {
         {/* Desktop Navigation */}
         <nav className="hidden items-center gap-8 lg:flex">
 
-            {/* Search */}
+          {/* Search */}
           <div className="mr-2 hidden xl:block">
             <Link
               to="/search"
@@ -34,13 +38,10 @@ export default function Navbar() {
             </Link>
           </div>
 
-          
         </nav>
 
         {/* Right Side */}
         <div className="hidden items-center gap-3 lg:flex">
-
-          
 
           {/* Wishlist */}
           <Link
@@ -59,18 +60,19 @@ export default function Navbar() {
 
             {/* Cart Count */}
             <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#1F1A1B] px-1 text-[10px] font-bold text-white">
-              0
+              {cartCount}
             </span>
           </Link>
 
           {/* Profile */}
           <Link
-            to="/customer-login"
+            to="/customer-profile"
             className="ml-1 flex items-center gap-2 rounded-full border border-gray-200 px-4 py-2 text-sm font-semibold text-[#1F1A1B] transition hover:border-[#6086EC] hover:bg-[#6086EC]/10"
           >
             <User size={18} />
-            Login
+            Profile
           </Link>
+
         </div>
 
         {/* Mobile Menu Button */}
@@ -159,10 +161,19 @@ export default function Navbar() {
               Login
             </Link>
 
+            {/* Profile */}
+            <Link
+              to="/customer-profile"
+              onClick={() => setMobileMenu(false)}
+              className="flex items-center gap-3 rounded-lg px-3 py-3 font-semibold hover:bg-gray-100"
+            >
+              <User size={19} />
+              Profile
+            </Link>
+
           </nav>
         </div>
       )}
     </header>
   );
 }
-

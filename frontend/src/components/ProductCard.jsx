@@ -1,6 +1,8 @@
 import { Heart, ShoppingCart, Star, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useState, useContext } from "react";
+
+import { CartContext } from "../Context/CartContext.jsx";
 
 export default function ProductCard({
   id = 1,
@@ -13,6 +15,25 @@ export default function ProductCard({
   discount = 22,
 }) {
   const [liked, setLiked] = useState(false);
+
+  const { addToCart } = useContext(CartContext);
+
+  const handleAddToCart = () => {
+    const product = {
+      id,
+      name,
+      image,
+      price,
+      oldPrice,
+      rating,
+      reviews,
+      discount,
+    };
+
+    addToCart(product);
+
+    alert("Product added to cart!");
+  };
 
   return (
     <div className="group relative w-full overflow-hidden rounded-2xl border border-gray-200 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl">
@@ -103,6 +124,7 @@ export default function ProductCard({
 
         {/* Add To Cart */}
         <button
+          onClick={handleAddToCart}
           className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#1F1A1B] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#6086EC]"
         >
           <ShoppingCart size={17} />
