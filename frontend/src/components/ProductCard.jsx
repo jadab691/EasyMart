@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useState, useContext } from "react";
 
 import { CartContext } from "../Context/CartContext.jsx";
+import { WishlistContext } from "../Context/WishlistContext.jsx";
 
 export default function ProductCard({
   id = 1,
@@ -17,6 +18,10 @@ export default function ProductCard({
   const [liked, setLiked] = useState(false);
 
   const { addToCart } = useContext(CartContext);
+
+  // Added Wishlist Context
+  const { addToWishlist, removeWishlist } =
+    useContext(WishlistContext);
 
   const handleAddToCart = () => {
     const product = {
@@ -33,6 +38,29 @@ export default function ProductCard({
     addToCart(product);
 
     alert("Product added to cart!");
+  };
+
+  // Added Wishlist Function
+  const handleWishlist = () => {
+    const product = {
+      id,
+      name,
+      image,
+      price,
+      oldPrice,
+      rating,
+      reviews,
+      discount,
+    };
+
+    if (!liked) {
+      addToWishlist(product);
+      setLiked(true);
+      alert("Added to Wishlist!");
+    } else {
+      removeWishlist(id);
+      setLiked(false);
+    }
   };
 
   return (
@@ -58,7 +86,7 @@ export default function ProductCard({
 
         {/* Wishlist */}
         <button
-          onClick={() => setLiked(!liked)}
+          onClick={handleWishlist}
           className={`absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 shadow-sm backdrop-blur transition ${
             liked
               ? "text-[#F49CBB]"

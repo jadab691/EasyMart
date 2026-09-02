@@ -1,13 +1,33 @@
-import { Link } from "react-router-dom";
-import { ShoppingCart, Heart, User, Menu, X } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import {
+  ShoppingCart,
+  Heart,
+  User,
+  Menu,
+  X,
+  Settings,
+} from "lucide-react";
 import { useState, useContext } from "react";
 
 import { CartContext } from "../Context/CartContext";
 
 export default function Navbar() {
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [searchText, setSearchText] = useState("");
 
   const { cartCount } = useContext(CartContext);
+  const navigate = useNavigate();
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+
+    const search = searchText.trim();
+
+    if (!search) return;
+
+    navigate(`/search?q=${encodeURIComponent(search)}`);
+    setMobileMenu(false);
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white">
@@ -16,7 +36,9 @@ export default function Navbar() {
         {/* Logo */}
         <Link to="/customer-home" className="flex items-center gap-2">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#B0FF94]">
-            <span className="text-xl font-black text-[#1F1A1B]">E</span>
+            <span className="text-xl font-black text-[#1F1A1B]">
+              E
+            </span>
           </div>
 
           <span className="text-2xl font-extrabold tracking-tight text-[#1F1A1B]">
@@ -28,15 +50,22 @@ export default function Navbar() {
         <nav className="hidden items-center gap-8 lg:flex">
 
           {/* Search */}
-          <div className="mr-2 hidden xl:block">
-            <Link
-              to="/search"
-              className="flex h-10 w-52 items-center rounded-full bg-gray-100 px-4 text-sm text-gray-500 transition hover:bg-gray-200"
-            >
-              🔍
-              <span className="ml-2">Search products...</span>
-            </Link>
-          </div>
+          <form
+            onSubmit={handleSearch}
+            className="mr-2 hidden xl:block"
+          >
+            <div className="flex h-10 w-52 items-center rounded-full bg-gray-100 px-4 text-sm text-gray-500 transition focus-within:bg-gray-200">
+              <span className="mr-2">🔍</span>
+
+              <input
+                type="text"
+                value={searchText}
+                onChange={(e) => setSearchText(e.target.value)}
+                placeholder="Search products..."
+                className="w-full bg-transparent outline-none placeholder:text-gray-500"
+              />
+            </div>
+          </form>
 
         </nav>
 
@@ -64,6 +93,14 @@ export default function Navbar() {
             </span>
           </Link>
 
+          {/* My Orders */}
+          <Link
+            to="/customer-orders"
+            className="flex h-10 items-center rounded-full px-4 text-sm font-semibold text-gray-700 transition hover:bg-gray-100 hover:text-[#6086EC]"
+          >
+            My Orders
+          </Link>
+
           {/* Profile */}
           <Link
             to="/customer-profile"
@@ -89,14 +126,22 @@ export default function Navbar() {
         <div className="border-t border-gray-200 bg-white px-4 pb-5 pt-4 lg:hidden">
 
           {/* Mobile Search */}
-          <Link
-            to="/search"
-            onClick={() => setMobileMenu(false)}
-            className="mb-4 flex h-11 items-center rounded-xl bg-gray-100 px-4 text-sm text-gray-500"
+          <form
+            onSubmit={handleSearch}
+            className="mb-4"
           >
-            🔍
-            <span className="ml-2">Search products...</span>
-          </Link>
+            <div className="flex h-11 items-center rounded-xl bg-gray-100 px-4 text-sm text-gray-500">
+              <span className="mr-2">🔍</span>
+
+              <input
+                type="text"
+                value={searchText}
+                onChange={(e) => setSearchText(e.target.value)}
+                placeholder="Search products..."
+                className="w-full bg-transparent outline-none placeholder:text-gray-500"
+              />
+            </div>
+          </form>
 
           <nav className="flex flex-col gap-1">
 
@@ -152,6 +197,15 @@ export default function Navbar() {
               Cart
             </Link>
 
+            {/* My Orders */}
+            <Link
+              to="/customer-orders"
+              onClick={() => setMobileMenu(false)}
+              className="flex items-center gap-3 rounded-lg px-3 py-3 font-semibold hover:bg-gray-100"
+            >
+              My Orders
+            </Link>
+
             <Link
               to="/customer-login"
               onClick={() => setMobileMenu(false)}
@@ -169,6 +223,16 @@ export default function Navbar() {
             >
               <User size={19} />
               Profile
+            </Link>
+
+            {/* Settings */}
+            <Link
+              to="/customer-settings"
+              onClick={() => setMobileMenu(false)}
+              className="flex items-center gap-3 rounded-lg px-3 py-3 font-semibold hover:bg-gray-100"
+            >
+              <Settings size={19} />
+              Settings
             </Link>
 
           </nav>
