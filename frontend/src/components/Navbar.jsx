@@ -82,7 +82,7 @@ export default function Navbar() {
 
           {/* Cart */}
           <Link
-            to="/customer-cart"
+            to="/cart"
             className="relative flex h-10 w-10 items-center justify-center rounded-full text-gray-700 transition hover:bg-[#45DBEF]/20 hover:text-[#1F1A1B]"
           >
             <ShoppingCart size={20} strokeWidth={2} />

@@ -13,6 +13,7 @@ function SearchResults() {
     {
       id: 1,
       name: "Wireless Noise Cancelling Headphones",
+      category: "Electronics",
       image:
         "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700",
       price: 2500,
@@ -24,6 +25,7 @@ function SearchResults() {
     {
       id: 2,
       name: "Premium Smart Watch Series 8",
+      category: "Electronics",
       image:
         "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700",
       price: 4500,
@@ -35,6 +37,7 @@ function SearchResults() {
     {
       id: 3,
       name: "Minimal White Sneakers",
+      category: "Fashion",
       image:
         "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700",
       price: 2800,
@@ -46,6 +49,7 @@ function SearchResults() {
     {
       id: 4,
       name: "Modern Backpack for Everyday Use",
+      category: "Fashion",
       image:
         "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700",
       price: 1800,
@@ -57,6 +61,7 @@ function SearchResults() {
     {
       id: 5,
       name: "Classic Leather Watch",
+      category: "Fashion",
       image:
         "https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=700",
       price: 2200,
@@ -68,6 +73,7 @@ function SearchResults() {
     {
       id: 6,
       name: "Premium Sunglasses",
+      category: "Fashion",
       image:
         "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=700",
       price: 1200,
@@ -79,6 +85,7 @@ function SearchResults() {
     {
       id: 7,
       name: "Modern Desk Lamp",
+      category: "Home & Living",
       image:
         "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=700",
       price: 950,
@@ -90,6 +97,7 @@ function SearchResults() {
     {
       id: 8,
       name: "Portable Bluetooth Speaker",
+      category: "Electronics",
       image:
         "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=700",
       price: 1650,
@@ -101,6 +109,7 @@ function SearchResults() {
     {
       id: 9,
       name: "Premium Running Shoes",
+      category: "Sports",
       image:
         "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700",
       price: 3200,
@@ -112,6 +121,7 @@ function SearchResults() {
     {
       id: 10,
       name: "Modern Smartphone",
+      category: "Phones",
       image:
         "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=700",
       price: 18500,
@@ -123,6 +133,7 @@ function SearchResults() {
     {
       id: 11,
       name: "Stylish Casual Backpack",
+      category: "Fashion",
       image:
         "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700",
       price: 1900,
@@ -134,6 +145,7 @@ function SearchResults() {
     {
       id: 12,
       name: "Wireless Gaming Headset",
+      category: "Electronics",
       image:
         "https://images.unsplash.com/photo-1599669454699-248893623440?w=700",
       price: 3500,
@@ -144,9 +156,18 @@ function SearchResults() {
     },
   ];
 
-  const filteredProducts = products.filter((product) =>
-    product.name.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const filteredProducts = products.filter((product) => {
+    const query = searchQuery.toLowerCase().trim();
+
+    if (!query) {
+      return true;
+    }
+
+    return (
+      product.name.toLowerCase().includes(query) ||
+      product.category.toLowerCase().includes(query)
+    );
+  });
 
   return (
     <div className="min-h-screen bg-[#F7F8FA] text-[#1F1A1B]">

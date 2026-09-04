@@ -1,6 +1,6 @@
-import { StrictMode } from 'react'
+import { StrictMode, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import './index.css'
 
 import CustomerSignup from "./CustomerSignup.jsx";
@@ -20,12 +20,26 @@ import PrivacyPolicy from "./PrivacyPolicy.jsx";
 import TermsConditions from "./TermsConditions.jsx";
 import CustomerSettings from "./CustomerSettings.jsx";
 import SearchResults from "./SearchResults.jsx";
+import Checkout from "./Checkout.jsx";
+
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+}
+
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <CartProvider>
       <WishlistProvider>
         <BrowserRouter>
+          <ScrollToTop />
           <Routes>
             <Route path='/' element={<CustomerHome/>} />
             <Route path='/customer-signup' element={<CustomerSignup/>} />
@@ -42,6 +56,7 @@ createRoot(document.getElementById('root')).render(
             <Route path="/terms" element={<TermsConditions />} />
             <Route path="/customer-settings" element={<CustomerSettings />}/>
             <Route path="/search" element={<SearchResults />} />
+            <Route path="/checkout" element={<Checkout />} />
           </Routes>
         </BrowserRouter>
       </WishlistProvider>

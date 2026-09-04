@@ -17,7 +17,7 @@ function Footer() {
               </span>
             </div>
 
-            <span className="text-2xl font-extrabold text-[#1F1A1B]">
+            <span className="text-2xl font-extrabold text-white">
               Easy<span className="text-[#6086EC]">Mart</span>
             </span>
           </div>

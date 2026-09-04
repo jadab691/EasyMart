@@ -2,12 +2,14 @@ import React, { useContext, useState } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { FaStar } from "react-icons/fa";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 
 import { CartContext } from "../Context/CartContext";
 
 function CustomerProductDetails() {
   const { id } = useParams();
+  const navigate = useNavigate();
+
   const { addToCart } = useContext(CartContext);
 
   const [quantity, setQuantity] = useState(1);
@@ -238,12 +240,16 @@ function CustomerProductDetails() {
     alert("Product added to cart!");
   };
 
+  // ==============================
+  // BUY NOW
+  // ==============================
   const handleBuyNow = () => {
-    for (let i = 0; i < quantity; i++) {
-      addToCart(product);
-    }
-
-    alert("Product added to cart!");
+    navigate("/checkout", {
+      state: {
+        product: product,
+        quantity: quantity,
+      },
+    });
   };
 
   const handleSubmit = (e) => {

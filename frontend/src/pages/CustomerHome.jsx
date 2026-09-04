@@ -1,4 +1,5 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -16,11 +17,12 @@ import {
 } from "lucide-react";
 
 import Navbar from "../components/Navbar";
-import SearchBar from "../components/SearchBar";
 import ProductCard from "../components/ProductCard";
 import Footer from "../components/Footer";
 
 function CustomerHome() {
+  const navigate = useNavigate();
+
   const categories = [
     {
       name: "Electronics",
@@ -235,7 +237,10 @@ function CustomerHome() {
             {/* Hero Buttons */}
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
 
-              <button className="group flex items-center justify-center gap-2 rounded-xl bg-[#1F1A1B] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#6086EC]">
+              <button
+                onClick={() => navigate("/search")}
+                className="group flex items-center justify-center gap-2 rounded-xl bg-[#1F1A1B] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#6086EC]"
+              >
                 Shop Now
                 <ArrowRight
                   size={18}
@@ -243,7 +248,14 @@ function CustomerHome() {
                 />
               </button>
 
-              <button className="flex items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-6 py-3.5 text-sm font-bold text-[#1F1A1B] transition hover:border-[#6086EC] hover:text-[#6086EC]">
+              <button
+                onClick={() =>
+                  document
+                    .getElementById("categories")
+                    ?.scrollIntoView({ behavior: "smooth" })
+                }
+                className="flex items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-6 py-3.5 text-sm font-bold text-[#1F1A1B] transition hover:border-[#6086EC] hover:text-[#6086EC]"
+              >
                 Explore Categories
               </button>
 
@@ -331,19 +343,12 @@ function CustomerHome() {
 
 
       {/* =====================================================
-          SEARCH
-      ====================================================== */}
-      <section className="border-b border-gray-100 bg-white">
-        <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6">
-          <SearchBar />
-        </div>
-      </section>
-
-
-      {/* =====================================================
           CATEGORIES
       ====================================================== */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <section
+        id="categories"
+        className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8"
+      >
 
         <div className="mb-7 flex items-end justify-between">
 
@@ -357,7 +362,10 @@ function CustomerHome() {
             </h2>
           </div>
 
-          <button className="hidden items-center gap-1 text-sm font-bold text-[#6086EC] sm:flex">
+          <button
+            onClick={() => navigate("/search")}
+            className="hidden items-center gap-1 text-sm font-bold text-[#6086EC] sm:flex"
+          >
             View all
             <ArrowRight size={16} />
           </button>
@@ -372,6 +380,11 @@ function CustomerHome() {
             return (
               <button
                 key={category.name}
+                onClick={() =>
+                  navigate(
+                    `/search?q=${encodeURIComponent(category.name)}`
+                  )
+                }
                 className="group rounded-2xl border border-gray-200 bg-white p-5 text-center transition duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-lg"
               >
 
@@ -412,7 +425,10 @@ function CustomerHome() {
               </h2>
             </div>
 
-            <button className="flex items-center gap-1 text-sm font-bold text-[#6086EC]">
+            <button
+              onClick={() => navigate("/search")}
+              className="flex items-center gap-1 text-sm font-bold text-[#6086EC]"
+            >
               View All
               <ArrowRight size={16} />
             </button>
@@ -465,7 +481,10 @@ function CustomerHome() {
 
             </div>
 
-            <button className="group flex shrink-0 items-center gap-2 rounded-xl bg-[#B0FF94] px-6 py-3.5 text-sm font-black text-[#1F1A1B] transition hover:bg-white">
+            <button
+              onClick={() => navigate("/search")}
+              className="group flex shrink-0 items-center gap-2 rounded-xl bg-[#B0FF94] px-6 py-3.5 text-sm font-black text-[#1F1A1B] transition hover:bg-white"
+            >
               Shop Deals
               <ArrowRight
                 size={18}
@@ -497,7 +516,10 @@ function CustomerHome() {
             </h2>
           </div>
 
-          <button className="flex items-center gap-1 text-sm font-bold text-[#6086EC]">
+          <button
+            onClick={() => navigate("/search")}
+            className="flex items-center gap-1 text-sm font-bold text-[#6086EC]"
+          >
             View All
             <ArrowRight size={16} />
           </button>
@@ -619,7 +641,10 @@ function CustomerHome() {
             </h2>
           </div>
 
-          <button className="flex items-center gap-1 text-sm font-bold text-[#6086EC]">
+          <button
+            onClick={() => navigate("/search")}
+            className="flex items-center gap-1 text-sm font-bold text-[#6086EC]"
+          >
             View All
             <ArrowRight size={16} />
           </button>
@@ -693,4 +718,3 @@ function CustomerHome() {
 }
 
 export default CustomerHome;
-
