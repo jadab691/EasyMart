@@ -23,6 +23,22 @@ import SearchResults from "./SearchResults.jsx";
 import Checkout from "./Checkout.jsx";
 
 
+import StoreDetails from "./StoreDetails.jsx";
+import StoreProducts from "./StoreProducts.jsx";
+import StoreDiscounts from "./StoreDiscounts.jsx";
+import StoreReviews from "./StoreReviews.jsx";
+import ChatWithSeller from "./ChatWithSeller.jsx";
+
+
+import SellerLogin from "./SellerLogin.jsx";
+import SellerSignup from "./SellerSignup.jsx";
+
+import AdminLogin from "./AdminLogin.jsx";
+import AdminSignup from "./AdminSignup.jsx";
+
+import SuperAdminLogin from "./SuperAdminLogin.jsx";
+import SuperAdminSignup from "./SuperAdminSignup.jsx";
+
 function ScrollToTop() {
   const { pathname } = useLocation();
 
@@ -41,6 +57,11 @@ createRoot(document.getElementById('root')).render(
         <BrowserRouter>
           <ScrollToTop />
           <Routes>
+
+            /*
+                EXISTING CUSTOMER ROUTES
+             */
+
             <Route path='/' element={<CustomerHome/>} />
             <Route path='/customer-signup' element={<CustomerSignup/>} />
             <Route path='/customer-login' element={<CustomerLogin/>} />
@@ -57,6 +78,107 @@ createRoot(document.getElementById('root')).render(
             <Route path="/customer-settings" element={<CustomerSettings />}/>
             <Route path="/search" element={<SearchResults />} />
             <Route path="/checkout" element={<Checkout />} />
+
+            /* 
+                NEW CUSTOMER PREFIX ROUTES
+             */
+
+            <Route path='/customer/customer-signup' element={<CustomerSignup/>} />
+            <Route path='/customer/customer-login' element={<CustomerLogin/>} />
+            <Route path='/customer/customer-forgot-password' element={<CustomerForgotPassword/>} />
+            <Route path='/customer/customer-home' element={<CustomerHome/>} />
+            <Route path='/customer/cart' element={<Cart />} />
+            <Route path='/customer/customer-profile' element={<CustomerProfile/>} />
+            <Route path='/customer/customer-wishlist' element={<CustomerWishlist/>}/>
+            <Route path='/customer/product/:id' element={<CustomerProductDetails/>} />
+            <Route path='/customer/customer-orders' element={<CustomerOrders/>} />
+            <Route path="/customer/about" element={<AboutUs />} />
+            <Route path="/customer/privacy" element={<PrivacyPolicy />} />
+            <Route path="/customer/terms" element={<TermsConditions />} />
+            <Route path="/customer/customer-settings" element={<CustomerSettings />}/>
+            <Route path="/customer/search" element={<SearchResults />} />
+            <Route path="/customer/checkout" element={<Checkout />} />
+
+            /* 
+                STORE ROUTES
+             */
+
+            <Route path="/store/:id" element={<StoreDetails />} />
+            <Route path="/store/:id/products" element={<StoreProducts />} />
+            <Route path="/store/:id/discounts" element={<StoreDiscounts />} />
+            <Route path="/store/:id/reviews" element={<StoreReviews />} />
+            <Route path="/store/:id/chat" element={<ChatWithSeller />} />
+
+            /* 
+                EXISTING SELLER ROUTES
+             */
+
+            <Route path="/seller-login" element={<SellerLogin />} />
+            <Route path="/seller-signup" element={<SellerSignup />} />
+
+            /* 
+                SELLER PREFIX ROUTES
+             */
+
+            <Route
+              path="/seller/seller-login"
+              element={<SellerLogin />}
+            />
+
+            <Route
+              path="/seller/seller-signup"
+              element={<SellerSignup />}
+            />
+
+            /* 
+                EXISTING ADMIN ROUTES
+            */
+
+            <Route path="/admin-login" element={<AdminLogin />} />
+            <Route path="/admin-signup" element={<AdminSignup />} />
+
+            /* 
+                ADMIN PREFIX ROUTES
+             */
+
+            <Route
+              path="/admin/admin-login"
+              element={<AdminLogin />}
+            />
+
+            <Route
+              path="/admin/admin-signup"
+              element={<AdminSignup />}
+            />
+
+            /* 
+                EXISTING SUPER ADMIN ROUTES
+            */
+
+            <Route
+              path="/super-admin-login"
+              element={<SuperAdminLogin />}
+            />
+
+            <Route
+              path="/super-admin-signup"
+              element={<SuperAdminSignup />}
+            />
+
+            /*
+                SUPER ADMIN PREFIX ROUTES
+            */
+
+            <Route
+              path="/super-admin/super-admin-login"
+              element={<SuperAdminLogin />}
+            />
+
+            <Route
+              path="/super-admin/super-admin-signup"
+              element={<SuperAdminSignup />}
+            />
+
           </Routes>
         </BrowserRouter>
       </WishlistProvider>

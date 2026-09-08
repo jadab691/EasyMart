@@ -34,7 +34,11 @@ export default function Navbar() {
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
 
         {/* Logo */}
-        <Link to="/customer-home" className="flex items-center gap-2">
+        <Link
+          to="/customer-home"
+          onClick={() => setMobileMenu(false)}
+          className="flex items-center gap-2"
+        >
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#B0FF94]">
             <span className="text-xl font-black text-[#1F1A1B]">
               E
@@ -114,6 +118,7 @@ export default function Navbar() {
 
         {/* Mobile Menu Button */}
         <button
+          type="button"
           onClick={() => setMobileMenu(!mobileMenu)}
           className="flex h-10 w-10 items-center justify-center rounded-lg text-[#1F1A1B] hover:bg-gray-100 lg:hidden"
         >
@@ -123,7 +128,7 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       {mobileMenu && (
-        <div className="border-t border-gray-200 bg-white px-4 pb-5 pt-4 lg:hidden">
+        <div className="max-h-[calc(100vh-80px)] overflow-y-auto border-t border-gray-200 bg-white px-4 pb-5 pt-4 lg:hidden">
 
           {/* Mobile Search */}
           <form
@@ -145,81 +150,84 @@ export default function Navbar() {
 
           <nav className="flex flex-col gap-1">
 
+            {/* Home */}
             <Link
-              to="/"
+              to="/customer-home"
               onClick={() => setMobileMenu(false)}
-              className="rounded-lg px-3 py-3 font-semibold hover:bg-gray-100"
+              className="rounded-lg px-3 py-3 font-semibold text-[#1F1A1B] hover:bg-gray-100"
             >
               Home
             </Link>
 
+            {/* Products */}
             <Link
-              to="/products"
+              to="/customer-home"
               onClick={() => setMobileMenu(false)}
-              className="rounded-lg px-3 py-3 font-semibold hover:bg-gray-100"
+              className="rounded-lg px-3 py-3 font-semibold text-[#1F1A1B] hover:bg-gray-100"
             >
               Products
             </Link>
 
+            {/* Categories */}
             <Link
-              to="/categories"
+              to="/search"
               onClick={() => setMobileMenu(false)}
-              className="rounded-lg px-3 py-3 font-semibold hover:bg-gray-100"
+              className="rounded-lg px-3 py-3 font-semibold text-[#1F1A1B] hover:bg-gray-100"
             >
               Categories
             </Link>
 
+            {/* Store */}
             <Link
-              to="/stores"
+              to="/store/tech-world"
               onClick={() => setMobileMenu(false)}
-              className="rounded-lg px-3 py-3 font-semibold hover:bg-gray-100"
+              className="rounded-lg px-3 py-3 font-semibold text-[#1F1A1B] hover:bg-gray-100"
             >
               Stores
             </Link>
 
             <div className="my-2 border-t border-gray-200" />
 
+            {/* Wishlist */}
             <Link
-              to="/wishlist"
+              to="/customer-wishlist"
               onClick={() => setMobileMenu(false)}
-              className="flex items-center gap-3 rounded-lg px-3 py-3 font-semibold hover:bg-gray-100"
+              className="flex items-center gap-3 rounded-lg px-3 py-3 font-semibold text-[#1F1A1B] hover:bg-gray-100"
             >
               <Heart size={19} />
               Wishlist
             </Link>
 
+            {/* Cart */}
             <Link
               to="/cart"
               onClick={() => setMobileMenu(false)}
-              className="flex items-center gap-3 rounded-lg px-3 py-3 font-semibold hover:bg-gray-100"
+              className="flex items-center gap-3 rounded-lg px-3 py-3 font-semibold text-[#1F1A1B] hover:bg-gray-100"
             >
               <ShoppingCart size={19} />
               Cart
+
+              {cartCount > 0 && (
+                <span className="ml-auto flex h-6 min-w-6 items-center justify-center rounded-full bg-[#1F1A1B] px-1.5 text-[10px] font-bold text-white">
+                  {cartCount}
+                </span>
+              )}
             </Link>
 
             {/* My Orders */}
             <Link
               to="/customer-orders"
               onClick={() => setMobileMenu(false)}
-              className="flex items-center gap-3 rounded-lg px-3 py-3 font-semibold hover:bg-gray-100"
+              className="flex items-center gap-3 rounded-lg px-3 py-3 font-semibold text-[#1F1A1B] hover:bg-gray-100"
             >
               My Orders
-            </Link>
-
-            <Link
-              to="/customer-login"
-              onClick={() => setMobileMenu(false)}
-              className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-[#1F1A1B] px-4 py-3 font-semibold text-white transition hover:bg-[#6086EC]"
-            >
-              <User size={18} />
-              Login
             </Link>
 
             {/* Profile */}
             <Link
               to="/customer-profile"
               onClick={() => setMobileMenu(false)}
-              className="flex items-center gap-3 rounded-lg px-3 py-3 font-semibold hover:bg-gray-100"
+              className="flex items-center gap-3 rounded-lg px-3 py-3 font-semibold text-[#1F1A1B] hover:bg-gray-100"
             >
               <User size={19} />
               Profile
@@ -229,10 +237,20 @@ export default function Navbar() {
             <Link
               to="/customer-settings"
               onClick={() => setMobileMenu(false)}
-              className="flex items-center gap-3 rounded-lg px-3 py-3 font-semibold hover:bg-gray-100"
+              className="flex items-center gap-3 rounded-lg px-3 py-3 font-semibold text-[#1F1A1B] hover:bg-gray-100"
             >
               <Settings size={19} />
               Settings
+            </Link>
+
+            {/* Login */}
+            <Link
+              to="/customer-login"
+              onClick={() => setMobileMenu(false)}
+              className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-[#1F1A1B] px-4 py-3 font-semibold text-white transition hover:bg-[#6086EC]"
+            >
+              <User size={18} />
+              Login
             </Link>
 
           </nav>

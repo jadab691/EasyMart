@@ -205,6 +205,14 @@ function CustomerProductDetails() {
     (item) => item.id === Number(id)
   );
 
+  // Store information
+  const store = {
+    id: "tech-world",
+    name: "Tech World",
+    rating: 4.8,
+    location: "Sylhet, Bangladesh",
+  };
+
   // যদি ভুল product ID হয়
   if (!product) {
     return (
@@ -414,6 +422,64 @@ function CustomerProductDetails() {
                 </span>{" "}
                 {product.discount}%
               </p>
+
+            </div>
+
+          </div>
+
+          {/* Store / Seller */}
+          <div className="mb-6 rounded-lg border bg-white p-5 shadow-sm">
+
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+
+              <div>
+
+                <p className="text-sm text-gray-500">
+                  Sold by
+                </p>
+
+                <h2 className="text-xl font-bold text-[#1F1A1B]">
+                  {store.name}
+                </h2>
+
+                <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-gray-600">
+
+                  <span className="flex items-center gap-1">
+                    <FaStar className="text-yellow-500" />
+                    {store.rating}
+                  </span>
+
+                  <span>•</span>
+
+                  <span>
+                    {store.location}
+                  </span>
+
+                </div>
+
+              </div>
+
+              <div className="flex gap-3">
+
+                <button
+                  onClick={() =>
+                    navigate(`/store/${store.id}`)
+                  }
+                  className="rounded-lg bg-[#6086EC] px-4 py-2 font-semibold text-white transition hover:bg-[#4A6FD1]"
+                >
+                  View Store
+                </button>
+
+                <button
+                  onClick={() =>
+                    navigate(`/store/${store.id}/chat`)
+                  }
+                  className="rounded-lg border border-[#1F1A1B] px-4 py-2 font-semibold text-[#1F1A1B] transition hover:bg-[#1F1A1B] hover:text-white"
+                >
+                  Chat with Seller
+                </button>
+
+              </div>
 
             </div>
 

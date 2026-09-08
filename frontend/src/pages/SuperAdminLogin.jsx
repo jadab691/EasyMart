@@ -1,0 +1,246 @@
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import {
+  ArrowRight,
+  Eye,
+  EyeOff,
+  LockKeyhole,
+  Mail,
+  ShieldAlert,
+} from "lucide-react";
+
+function SuperAdminLogin() {
+  const [showPassword, setShowPassword] = useState(false);
+
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setFormData((previousData) => ({
+      ...previousData,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (!formData.email || !formData.password) {
+      alert("Please fill in all fields.");
+      return;
+    }
+
+    alert("Super Admin login successful!");
+  };
+
+  return (
+    <div className="min-h-screen bg-[#F7F8FA] text-[#1F1A1B]">
+
+      <div className="grid min-h-screen lg:grid-cols-2">
+
+        <div className="hidden bg-[#111111] px-10 py-10 text-white lg:flex lg:flex-col lg:justify-between xl:px-14 2xl:px-16">
+
+          <div>
+
+            <div className="flex items-center gap-3">
+
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#B0FF94] text-2xl font-extrabold text-[#1F1A1B]">
+                E
+              </div>
+
+              <span className="text-2xl font-extrabold">
+                Easy<span className="text-[#6086EC]">Mart</span>
+              </span>
+
+            </div>
+
+            <div className="mt-20 max-w-xl">
+
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#B0FF94]">
+                Super Admin Portal
+              </p>
+
+              <h1 className="mt-4 text-4xl font-extrabold leading-tight xl:text-5xl">
+                Complete control
+                <span className="text-[#6086EC]">
+                  {" "}over EasyMart.
+                </span>
+              </h1>
+
+              <p className="mt-6 max-w-lg text-base leading-7 text-gray-300">
+                Super Admin access is reserved for platform-level
+                management, security, permissions and system controls.
+              </p>
+
+            </div>
+
+            <div className="mt-10 rounded-2xl border border-red-400/20 bg-red-400/5 p-5">
+
+              <div className="flex items-start gap-3">
+
+                <ShieldAlert
+                  size={21}
+                  className="mt-0.5 text-red-400"
+                />
+
+                <div>
+
+                  <p className="font-bold">
+                    Restricted Access
+                  </p>
+
+                  <p className="mt-1 text-sm leading-6 text-gray-400">
+                    Only authorized Super Administrators
+                    should use this portal.
+                  </p>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <p className="text-sm text-gray-500">
+            © 2026 EasyMart. Super Admin Portal.
+          </p>
+
+        </div>
+
+        <div className="flex items-center justify-center px-4 py-10 sm:px-6 lg:px-10">
+
+          <div className="w-full max-w-md">
+
+            <div className="mb-8 flex items-center justify-center gap-3 lg:hidden">
+
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#B0FF94] text-xl font-extrabold">
+                E
+              </div>
+
+              <span className="text-2xl font-extrabold">
+                Easy<span className="text-[#6086EC]">Mart</span>
+              </span>
+
+            </div>
+
+            <div className="rounded-[30px] border border-gray-100 bg-white p-7 shadow-[0_25px_70px_rgba(31,26,27,0.08)] sm:p-9">
+
+              <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#6086EC]">
+                Restricted Portal
+              </p>
+
+              <h2 className="mt-2 text-3xl font-extrabold sm:text-[32px]">
+                Super Admin Sign In
+              </h2>
+
+              <p className="mt-2 text-sm leading-6 text-gray-500">
+                Sign in to access platform-level controls.
+              </p>
+
+              <form
+                onSubmit={handleSubmit}
+                className="mt-8 space-y-5"
+              >
+
+                <div>
+
+                  <label className="mb-2 block text-sm font-bold">
+                    Email Address
+                  </label>
+
+                  <div className="relative">
+
+                    <Mail
+                      size={18}
+                      className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+                    />
+
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="superadmin@example.com"
+                      className="h-12 w-full rounded-xl border border-gray-200 bg-white pl-11 pr-4 text-sm text-[#1F1A1B] outline-none placeholder:text-gray-400 focus:border-[#6086EC] focus:ring-4 focus:ring-[#6086EC]/10"
+                    />
+
+                  </div>
+
+                </div>
+
+                <div>
+
+                  <label className="mb-2 block text-sm font-bold">
+                    Password
+                  </label>
+
+                  <div className="relative">
+
+                    <LockKeyhole
+                      size={18}
+                      className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+                    />
+
+                    <input
+                      type={showPassword ? "text" : "password"}
+                      name="password"
+                      value={formData.password}
+                      onChange={handleChange}
+                      placeholder="Enter your password"
+                      className="h-12 w-full rounded-xl border border-gray-200 bg-white pl-11 pr-12 text-sm text-[#1F1A1B] outline-none placeholder:text-gray-400 focus:border-[#6086EC] focus:ring-4 focus:ring-[#6086EC]/10"
+                    />
+
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"
+                    >
+                      {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                    </button>
+
+                  </div>
+
+                </div>
+
+                <button
+                  type="submit"
+                  className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1F1A1B] font-bold text-white transition hover:bg-[#6086EC]"
+                >
+                  Super Admin Sign In
+                  <ArrowRight size={18} />
+                </button>
+
+              </form>
+
+              <div className="mt-7 border-t border-gray-100 pt-6 text-center">
+
+                <p className="text-sm text-gray-500">
+                  Need to create a Super Admin account?{" "}
+                  <Link
+                    to="/super-admin/super-admin-signup"
+                    className="font-bold text-[#6086EC] hover:underline"
+                  >
+                    Register
+                  </Link>
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  );
+}
+
+export default SuperAdminLogin;
