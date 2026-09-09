@@ -32,12 +32,15 @@ import ChatWithSeller from "./ChatWithSeller.jsx";
 
 import SellerLogin from "./SellerLogin.jsx";
 import SellerSignup from "./SellerSignup.jsx";
+import SellerProfile from "./SellerProfile.jsx";
 
 import AdminLogin from "./AdminLogin.jsx";
 import AdminSignup from "./AdminSignup.jsx";
+import AdminProfile from "./AdminProfile.jsx";
 
 import SuperAdminLogin from "./SuperAdminLogin.jsx";
 import SuperAdminSignup from "./SuperAdminSignup.jsx";
+import SuperAdminProfile from "./SuperAdminProfile.jsx";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -115,6 +118,7 @@ createRoot(document.getElementById('root')).render(
 
             <Route path="/seller-login" element={<SellerLogin />} />
             <Route path="/seller-signup" element={<SellerSignup />} />
+            <Route path="/seller-profile" element={<SellerProfile />} />
 
             /* 
                 SELLER PREFIX ROUTES
@@ -130,12 +134,23 @@ createRoot(document.getElementById('root')).render(
               element={<SellerSignup />}
             />
 
+            <Route
+              path="/seller/seller-profile"
+              element={<SellerProfile />}
+            />
+
+            <Route
+              path="/seller/profile"
+              element={<SellerProfile />}
+            />
+
             /* 
                 EXISTING ADMIN ROUTES
             */
 
             <Route path="/admin-login" element={<AdminLogin />} />
             <Route path="/admin-signup" element={<AdminSignup />} />
+            <Route path="/admin-profile" element={<AdminProfile />} />
 
             /* 
                 ADMIN PREFIX ROUTES
@@ -149,6 +164,16 @@ createRoot(document.getElementById('root')).render(
             <Route
               path="/admin/admin-signup"
               element={<AdminSignup />}
+            />
+
+            <Route
+              path="/admin/admin-profile"
+              element={<AdminProfile />}
+            />
+
+            <Route
+              path="/admin/profile"
+              element={<AdminProfile />}
             />
 
             /* 
@@ -165,6 +190,11 @@ createRoot(document.getElementById('root')).render(
               element={<SuperAdminSignup />}
             />
 
+            <Route
+              path="/super-admin-profile"
+              element={<SuperAdminProfile />}
+            />
+
             /*
                 SUPER ADMIN PREFIX ROUTES
             */
@@ -177,6 +207,16 @@ createRoot(document.getElementById('root')).render(
             <Route
               path="/super-admin/super-admin-signup"
               element={<SuperAdminSignup />}
+            />
+
+            <Route
+              path="/super-admin/super-admin-profile"
+              element={<SuperAdminProfile />}
+            />
+
+            <Route
+              path="/super-admin/profile"
+              element={<SuperAdminProfile />}
             />
 
           </Routes>

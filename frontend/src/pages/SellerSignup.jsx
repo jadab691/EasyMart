@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
   Eye,
@@ -10,10 +10,15 @@ import {
   Store,
   User,
 } from "lucide-react";
+import { authApi } from "../utils/api";
 
 function SellerSignup() {
+  const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
 
   const [formData, setFormData] = useState({
     name: "",
@@ -26,6 +31,7 @@ function SellerSignup() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+    setError("");
 
     setFormData((previousData) => ({
       ...previousData,
@@ -33,27 +39,56 @@ function SellerSignup() {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
+    setSuccess("");
 
     if (
-      !formData.name ||
-      !formData.storeName ||
-      !formData.email ||
-      !formData.phone ||
+      !formData.name.trim() ||
+      !formData.storeName.trim() ||
+      !formData.email.trim() ||
+      !formData.phone.trim() ||
       !formData.password ||
       !formData.confirmPassword
     ) {
-      alert("Please fill in all fields.");
+      setError("Please fill in all fields.");
+      return;
+    }
+
+    if (formData.password.length < 6) {
+      setError("Password must be at least 6 characters.");
       return;
     }
 
     if (formData.password !== formData.confirmPassword) {
-      alert("Passwords do not match.");
+      setError("Passwords do not match.");
       return;
     }
 
-    alert("Seller account created successfully!");
+    try {
+      setLoading(true);
+      const res = await authApi.signup("seller", {
+        name: formData.name.trim(),
+        storeName: formData.storeName.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
+        password: formData.password,
+      });
+
+      if (res.success) {
+        setSuccess("Seller account created successfully! Redirecting...");
+        setTimeout(() => {
+          navigate("/seller-profile");
+        }, 1000);
+      } else {
+        setError(res.message || "Failed to create seller account.");
+      }
+    } catch (err) {
+      setError(err.message || "Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -87,6 +122,18 @@ function SellerSignup() {
                 Start selling your products on EasyMart.
               </p>
             </div>
+
+            {error && (
+              <div className="mt-4 p-3 bg-red-50 border border-red-200 text-red-600 rounded-xl text-sm text-center">
+                {error}
+              </div>
+            )}
+
+            {success && (
+              <div className="mt-4 p-3 bg-green-50 border border-green-200 text-green-700 rounded-xl text-sm text-center">
+                {success}
+              </div>
+            )}
 
             <form
               onSubmit={handleSubmit}
@@ -250,9 +297,10 @@ function SellerSignup() {
               <div className="sm:col-span-2">
                 <button
                   type="submit"
-                  className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1F1A1B] font-bold text-white transition hover:bg-[#6086EC]"
+                  disabled={loading}
+                  className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1F1A1B] font-bold text-white transition hover:bg-[#6086EC] disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  Create Seller Account
+                  {loading ? "Creating Store Account..." : "Create Seller Account"}
                   <ArrowRight size={18} />
                 </button>
               </div>

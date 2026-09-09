@@ -1,4 +1,4 @@
-import { useState, useContext } from "react";
+import { useState, useContext, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 import Navbar from "../components/Navbar";
@@ -26,6 +26,7 @@ import {
 
 import { CartContext } from "../Context/CartContext";
 import { WishlistContext } from "../Context/WishlistContext";
+import { authApi, getAuthSession, clearAuthSession } from "../utils/api";
 
 export default function CustomerProfile() {
   const navigate = useNavigate();
@@ -34,22 +35,68 @@ export default function CustomerProfile() {
   const { wishlistCount } = useContext(WishlistContext);
 
   const [showEdit, setShowEdit] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const [profile, setProfile] = useState(() => {
+    const { user } = getAuthSession("customer");
     const savedProfile = localStorage.getItem("easymart-profile");
+    const parsedSaved = savedProfile ? JSON.parse(savedProfile) : null;
 
-    return savedProfile
-      ? JSON.parse(savedProfile)
-      : {
-          name: "Customer",
-          email: "customer@example.com",
-          phone: "+880 1XXXXXXXXX",
-          address: "Add your address",
-          image: "",
-        };
+    if (user) {
+      const displayName = user.name || `${user.firstName || ""} ${user.lastName || ""}`.trim() || "Customer";
+      return {
+        name: displayName,
+        email: user.email || "customer@example.com",
+        phone: user.phone || "+880 1XXXXXXXXX",
+        address: typeof user.address === "string" ? user.address : (user.address?.street || "Add your address"),
+        image: user.profileImage || "",
+      };
+    }
+
+    return parsedSaved || {
+      name: "Customer",
+      email: "customer@example.com",
+      phone: "+880 1XXXXXXXXX",
+      address: "Add your address",
+      image: "",
+    };
   });
 
   const [editData, setEditData] = useState(profile);
+
+  // Fetch fresh profile from backend on mount
+  useEffect(() => {
+    async function loadCustomerProfile() {
+      try {
+        const { token } = getAuthSession("customer");
+        if (!token) {
+          setLoading(false);
+          return;
+        }
+
+        const res = await authApi.getProfile("customer");
+        if (res.success && (res.user || res.customer)) {
+          const u = res.user || res.customer;
+          const fullName = u.name || `${u.firstName || ""} ${u.lastName || ""}`.trim();
+          const updated = {
+            name: fullName || "Customer",
+            email: u.email || "",
+            phone: u.phone || "+880 1XXXXXXXXX",
+            address: typeof u.address === "string" ? u.address : (u.address?.street || "Add your address"),
+            image: u.profileImage || "",
+          };
+          setProfile(updated);
+          setEditData(updated);
+        }
+      } catch (err) {
+        console.warn("Could not fetch profile from backend:", err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadCustomerProfile();
+  }, []);
 
   const openEdit = () => {
     setEditData(profile);
@@ -98,13 +145,30 @@ export default function CustomerProfile() {
      SAVE PROFILE
   ============================== */
 
-  const handleSave = () => {
+  const handleSave = async () => {
     setProfile(editData);
 
     localStorage.setItem(
       "easymart-profile",
       JSON.stringify(editData)
     );
+
+    // Also persist to backend if logged in
+    try {
+      const parts = (editData.name || "").trim().split(/\s+/);
+      const firstName = parts[0] || "";
+      const lastName = parts.slice(1).join(" ") || parts[0] || "";
+
+      await authApi.updateProfile("customer", {
+        firstName,
+        lastName,
+        phone: editData.phone,
+        address: editData.address,
+        profileImage: editData.image,
+      });
+    } catch (err) {
+      console.warn("Could not update backend profile:", err.message);
+    }
 
     setShowEdit(false);
   };
@@ -114,6 +178,7 @@ export default function CustomerProfile() {
   ============================== */
 
   const handleLogout = () => {
+    clearAuthSession("customer");
     navigate("/customer-login");
   };
 

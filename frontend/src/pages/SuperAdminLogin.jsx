@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
   Eye,
@@ -8,9 +8,13 @@ import {
   Mail,
   ShieldAlert,
 } from "lucide-react";
+import { authApi } from "../utils/api";
 
 function SuperAdminLogin() {
+  const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const [formData, setFormData] = useState({
     email: "",
@@ -19,6 +23,7 @@ function SuperAdminLogin() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+    setError("");
 
     setFormData((previousData) => ({
       ...previousData,
@@ -26,15 +31,32 @@ function SuperAdminLogin() {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
 
-    if (!formData.email || !formData.password) {
-      alert("Please fill in all fields.");
+    if (!formData.email.trim() || !formData.password) {
+      setError("Please fill in both email and password.");
       return;
     }
 
-    alert("Super Admin login successful!");
+    try {
+      setLoading(true);
+      const res = await authApi.login("superadmin", {
+        email: formData.email.trim(),
+        password: formData.password,
+      });
+
+      if (res.success) {
+        navigate("/super-admin-profile");
+      } else {
+        setError(res.message || "Invalid super admin credentials.");
+      }
+    } catch (err) {
+      setError(err.message || "Login failed. Please check your credentials.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -142,9 +164,15 @@ function SuperAdminLogin() {
                 Sign in to access platform-level controls.
               </p>
 
+              {error && (
+                <div className="mt-4 p-3 bg-red-50 border border-red-200 text-red-600 rounded-xl text-sm text-center">
+                  {error}
+                </div>
+              )}
+
               <form
                 onSubmit={handleSubmit}
-                className="mt-8 space-y-5"
+                className="mt-6 space-y-5"
               >
 
                 <div>
@@ -209,9 +237,10 @@ function SuperAdminLogin() {
 
                 <button
                   type="submit"
-                  className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1F1A1B] font-bold text-white transition hover:bg-[#6086EC]"
+                  disabled={loading}
+                  className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1F1A1B] font-bold text-white transition hover:bg-[#6086EC] disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  Super Admin Sign In
+                  {loading ? "Signing in..." : "Super Admin Sign In"}
                   <ArrowRight size={18} />
                 </button>
 

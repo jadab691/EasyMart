@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
   Eye,
@@ -9,9 +9,13 @@ import {
   Mail,
   ShieldCheck,
 } from "lucide-react";
+import { authApi } from "../utils/api";
 
 function AdminLogin() {
+  const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const [formData, setFormData] = useState({
     email: "",
@@ -20,6 +24,7 @@ function AdminLogin() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+    setError("");
 
     setFormData((previousData) => ({
       ...previousData,
@@ -27,15 +32,32 @@ function AdminLogin() {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
 
-    if (!formData.email || !formData.password) {
-      alert("Please fill in all fields.");
+    if (!formData.email.trim() || !formData.password) {
+      setError("Please fill in both email and password.");
       return;
     }
 
-    alert("Admin login successful!");
+    try {
+      setLoading(true);
+      const res = await authApi.login("admin", {
+        email: formData.email.trim(),
+        password: formData.password,
+      });
+
+      if (res.success) {
+        navigate("/admin-profile");
+      } else {
+        setError(res.message || "Invalid admin email or password.");
+      }
+    } catch (err) {
+      setError(err.message || "Login failed. Please check your admin credentials.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -146,7 +168,13 @@ function AdminLogin() {
                 Access the EasyMart administration portal.
               </p>
 
-              <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+              {error && (
+                <div className="mt-4 p-3 bg-red-50 border border-red-200 text-red-600 rounded-xl text-sm text-center">
+                  {error}
+                </div>
+              )}
+
+              <form onSubmit={handleSubmit} className="mt-6 space-y-5">
 
                 <div>
 
@@ -210,9 +238,10 @@ function AdminLogin() {
 
                 <button
                   type="submit"
-                  className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1F1A1B] font-bold text-white transition hover:bg-[#6086EC]"
+                  disabled={loading}
+                  className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1F1A1B] font-bold text-white transition hover:bg-[#6086EC] disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  Admin Sign In
+                  {loading ? "Signing in..." : "Admin Sign In"}
                   <ArrowRight size={18} />
                 </button>
 

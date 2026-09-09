@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
   Eye,
@@ -9,10 +9,15 @@ import {
   Mail,
   User,
 } from "lucide-react";
+import { authApi } from "../utils/api";
 
 function AdminSignup() {
+  const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
 
   const [formData, setFormData] = useState({
     name: "",
@@ -24,6 +29,7 @@ function AdminSignup() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+    setError("");
 
     setFormData((previousData) => ({
       ...previousData,
@@ -31,26 +37,54 @@ function AdminSignup() {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
+    setSuccess("");
 
     if (
-      !formData.name ||
-      !formData.email ||
-      !formData.adminCode ||
+      !formData.name.trim() ||
+      !formData.email.trim() ||
+      !formData.adminCode.trim() ||
       !formData.password ||
       !formData.confirmPassword
     ) {
-      alert("Please fill in all fields.");
+      setError("Please fill in all fields.");
+      return;
+    }
+
+    if (formData.password.length < 6) {
+      setError("Password must be at least 6 characters.");
       return;
     }
 
     if (formData.password !== formData.confirmPassword) {
-      alert("Passwords do not match.");
+      setError("Passwords do not match.");
       return;
     }
 
-    alert("Admin account created successfully!");
+    try {
+      setLoading(true);
+      const res = await authApi.signup("admin", {
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        adminCode: formData.adminCode.trim(),
+        password: formData.password,
+      });
+
+      if (res.success) {
+        setSuccess("Admin account created successfully! Redirecting...");
+        setTimeout(() => {
+          navigate("/admin-profile");
+        }, 1000);
+      } else {
+        setError(res.message || "Failed to create admin account.");
+      }
+    } catch (err) {
+      setError(err.message || "Something went wrong. Please check your admin authorization code.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -89,6 +123,18 @@ function AdminSignup() {
               </p>
 
             </div>
+
+            {error && (
+              <div className="mt-4 p-3 bg-red-50 border border-red-200 text-red-600 rounded-xl text-sm text-center">
+                {error}
+              </div>
+            )}
+
+            {success && (
+              <div className="mt-4 p-3 bg-green-50 border border-green-200 text-green-700 rounded-xl text-sm text-center">
+                {success}
+              </div>
+            )}
 
             <form
               onSubmit={handleSubmit}
@@ -251,9 +297,10 @@ function AdminSignup() {
 
                 <button
                   type="submit"
-                  className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1F1A1B] font-bold text-white transition hover:bg-[#6086EC]"
+                  disabled={loading}
+                  className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1F1A1B] font-bold text-white transition hover:bg-[#6086EC] disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  Create Admin Account
+                  {loading ? "Creating Admin Account..." : "Create Admin Account"}
                   <ArrowRight size={18} />
                 </button>
 
